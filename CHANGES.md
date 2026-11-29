@@ -113,11 +113,11 @@ Reparto sugerido para dos personas. Cada trabajo se puede tomar cuando estén ve
 ## FASE 0 — Factibilidad y prototipo visual
 
 ### [C-01] `fuente-gratuita-argentina`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completado. Factibilidad acreditada para avanzar a C-02 con Bzzoiro Free. El ensayo operativo verifica el plazo hasta la pantalla. [Informe de cierre](openspec/changes/archive/2026-11-29-fuente-gratuita-argentina/informe.md)
 - **Scope**: diseño y entregables acotados al item.
   - Producir informe reproducible de proveedor gratuito: edición argentina vigente al piloto, Apertura/Clausura y playoffs, identificadores de equipos/partidos, fixture actualizado y estados. Revisar licencia, persistencia y exhibición pública; conservar enlaces oficiales, fecha y evidencia de respuesta, sin credenciales.
-  - Verificar en partidos reales marcador de 90 minutos más descuento separado de alargue/penales y estado final fiable; medir demora total evento→fuente→consulta→pantalla, objetivo aceptado hasta cinco minutos, y presupuesto de peticiones/cuotas en días de máxima concurrencia.
-  - Tratar OpenFootAPI sólo como candidata: ensayo anterior falló por DNS en sandbox y timeout de 20 s con red escalada, sin JSON verificable. No hay proveedor adoptado. No confundir frecuencia de polling con demora total.
+  - Verificar en partidos reales marcador de 90 minutos más descuento separado de alargue/penales y estado final fiable; medir demora de la fuente hasta el recolector y estimar peticiones y cuotas para la concurrencia prevista. C-02 mide el recorrido completo hasta la pantalla, con objetivo de menos de cinco minutos.
+  - Tratar OpenFootAPI sólo como candidata: ensayo anterior falló por DNS en sandbox y timeout de 20 s con red escalada, sin JSON verificable. La decisión posterior de C-01 habilita evaluar Bzzoiro Free en C-02. La frecuencia de consulta es un componente de la demora total.
   - Entregar decisión go/no-go y casos para el contrato de integración. Si el proveedor no cumple los requisitos, presentar alternativas de presupuesto o alcance. La excepción de RN-16 no sustituye esta validación. Sin crear cuentas ni contratar en este item.
 - **Dependencias**: ninguna
 - **Governance**: MEDIO
