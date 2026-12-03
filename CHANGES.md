@@ -179,13 +179,14 @@ Reparto sugerido para dos personas. Cada trabajo se puede tomar cuando estén ve
 ### [C-04] `modelos-core`
 - **Estado**: `[ ]` pendiente
 - **Scope**: diseño y entregables acotados al item.
-  - Diseñar y revisar contratos/modelos provisionales User, Competition, Team, Edition, Phase y Match, con IDs del proveedor único, tiempos canónicos, estado y marcador 90 separado de alargue/tanda. Preparar migraciones sólo después de aprobación humana.
+  - Diseñar y revisar los modelos provisionales Usuario, Liga, Equipo, Temporada, Fase y Partido, con IDs del proveedor único, tiempos canónicos, estado y marcador 90 separado de alargue/tanda. Preparar migraciones sólo después de aprobación humana.
   - Representar edición anual vigente, Apertura/Clausura y eliminatorias; excluir Trofeo de Campeones y siguiente edición. Definir relaciones y claves/constraints antes de entidades que los referencian; no añadir CRUD administrativo de resultados.
   - Proponer catálogo de estados para aplazado antes de comenzar, suspendido tras comienzo, cancelado definitivo, final con datos completos e incompletos; preservar identidad ante reprogramación y cruces oficiales añadidos.
   - Tests de integridad/duplicación de IDs y transiciones límite; contratos suficientes para auth e integración posteriores. Registrar modelo y convención de migraciones en el diseño del change.
 - **Dependencias**: C-03
 - **Governance**: CRITICO
 - **Leer antes**:
+  - [Modelo de datos del MVP](discovery/modelo-de-datos.md).
   - `discovery/discovery.md` §7. Reglas de negocio aprobadas
   - `discovery/discovery.md` §8. Integraciones y orientación técnica
   - `discovery/pendientes-mvp.md` §3. Resolver antes de comprometer la función afectada (MVP-01/04/05); §4. Diseñar y comprobar durante la construcción (MVP-10/11/13)

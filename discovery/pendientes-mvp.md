@@ -1,10 +1,12 @@
 # PRODE — Dudas, decisiones y pruebas del MVP
 
-**Actualizado:** 24 de noviembre de 2026.
-**Estado:** Discovery cerrado y resumen final aprobado el 19 de noviembre de 2026; validaciones técnicas pendientes en el roadmap.  
+**Actualizado:** 3 de diciembre de 2026.
+
+**Estado:** Discovery cerrado. C-01 completado y archivado. C-02 pendiente en el roadmap.
+
 **Propósito:** retomar el trabajo en distintas sesiones sin perder dudas, propuestas ni decisiones.
 
-Este registro acompaña al [Discovery canónico, revisión 5](discovery.md). Conserva los IDs, decisiones e historial de sesiones y funciona como índice de validaciones técnicas para el roadmap. Las alternativas históricas o propuestas no prevalecen sobre R5 ni amplían automáticamente el MVP. El PDF se genera desde ese Discovery; este registro no acredita implementación ni pruebas de proveedores.
+Este registro acompaña al [Discovery canónico, revisión 5](discovery.md). Conserva los IDs, decisiones e historial de sesiones y funciona como índice de validaciones técnicas para el roadmap. Las alternativas históricas o propuestas no prevalecen sobre R5 ni amplían automáticamente el MVP. El PDF se genera desde ese Discovery. El [informe archivado de C-01](../openspec/changes/archive/2026-11-29-fuente-gratuita-argentina/informe.md) reúne la evidencia sobre la fuente deportiva.
 
 **Decisión vigente del 24/11/2026:** la API es la fuente habitual. RN-16/RN-24 permiten una intervención excepcional y auditada por personal autorizado. Las políticas anteriores quedan como historial.
 
@@ -17,7 +19,8 @@ Este registro acompaña al [Discovery canónico, revisión 5](discovery.md). Con
 - Si una prueba cambia una decisión, registrar qué cambió y revisar sus efectos sobre otros puntos.
 - El resumen de alcance fue confirmado y consolidado en R3. Resolver las pruebas técnicas mediante el roadmap; si cambian una decisión, actualizar primero el Discovery y después su PDF.
 
-**Estados:** `Pendiente`, `En investigación`, `Propuesta`, `Resuelto`, `Diferido`. `Resuelto (definición)` registra una decisión de producto confirmada por el usuario; no acredita implementación ni pruebas.  
+**Estados:** `Pendiente`, `En investigación`, `Propuesta`, `Resuelto`, `Validado para ensayo`, `Diferido`. `Resuelto (definición)` registra una decisión de producto confirmada. `Validado para ensayo` indica que hay evidencia suficiente para probar la siguiente etapa.
+
 **Prioridad:** `Alta` bloquea la decisión o función afectada; `Media` se puede resolver durante su diseño/prueba; `Baja` corresponde a evolución. La prioridad no fija fechas ni obliga a resolver toda la lista antes de experimentar.
 
 ## 2. Base de conversación y decisiones previas
@@ -28,27 +31,27 @@ Este registro acompaña al [Discovery canónico, revisión 5](discovery.md). Con
 | Liga inicial | Temporada argentina vigente al piloto, Apertura/Clausura con eliminatorias y partidos futuros desde la creación; Trofeo de Campeones excluido. Al primer partido se congelan reglas, temporada y criterio de fases, no una lista incompleta: incorporar cruces oficiales y reprogramaciones sin selección arbitraria del creador. Tras la final del Clausura, esperar la resolución de partidos incluidos pendientes, sin incorporar la siguiente edición. |
 | Calendario | Público: fixture y marcadores sin login, por días con hoy, mañana y selector de fecha; no navegación principal por jornada deportiva. |
 | Carga | Jornada completa con botón «Guardar pronósticos», confirmación y aviso al salir con cambios pendientes. Si un encuentro cerró antes de guardar, guardar los pronósticos válidos de partidos aún abiertos e informar guardados/rechazados; manda la hora del servidor. No se adopta autosave ni persistencia automática en navegador; recuperación ante fallos pendiente. |
-| Seguimiento | Elegido por el usuario: marcadores durante los partidos, aceptando hasta cinco minutos de demora para intentar costo cero. Fuente y demora real de extremo a extremo por medir; no es una garantía de servicio. |
+| Seguimiento | Marcadores durante los partidos, con hasta cinco minutos de demora como objetivo para intentar costo cero. C-01 habilitó Bzzoiro Free por HTTP para C-02. La demora del evento hasta la pantalla sigue por medir. |
 | Acceso | Calendario/fixture/marcadores públicos sin login. Crear o unirse a prodes privados y pronosticar requiere Google mediante Supabase Auth; FastAPI valida identidad, membresía y permisos para contenido/operaciones privadas. Administrar la sincronización requiere personal autorizado de PRODE, con permiso de intervención separado según RN-24. Sin contraseña propia. |
 | Stack | Aprobado: React + TypeScript + Vite, Python + FastAPI y PostgreSQL. Proveedores de alojamiento y base pendientes. |
 | Juego | Pronósticos independientes por torneo; marcador de 90 minutos más descuento, sin alargue/tanda, con 3 puntos por exacto o 1 por ganador/empate sin acumular. Ranking sólo con partidos finalizados y ese marcador confirmado: puntos descendentes, luego exactos descendentes; igualdad en ambos comparte puesto y el siguiente es consecutivo (1.º, 1.º, 2.º). Cierre/revelación al inicio. |
 | Invitaciones | Regla previa: torneo privado; ingreso por enlace/código, incluso iniciado, sólo para partidos futuros y sin puntos retroactivos. |
 | Resultados | La API es la fuente habitual. Un marcador final válido de los 90 minutos más descuento habilita puntos automáticos, también cuando se confirma según RN-16. Las correcciones recalculan sin duplicar. |
-| Recordatorios | Web Push, con anticipación configurable por usuario y opción de desactivar; 30 minutos queda como valor inicial propuesto, no fijo común. Un aviso por participante/partido agrupa sólo sus torneos con pronóstico faltante al enviar; si completó todos, no se avisa. Sin correo en el MVP; entrega/compatibilidad y operación gratuitas por validar. |
-| Alcance anterior | La revisión 2 contemplaba multiliga y selección flexible de jornadas/partidos. Falta reconciliar ese alcance con la simplificación reciente, tras confirmar el resumen. |
+| Recordatorios | Web Push con anticipación configurable por usuario, 30 minutos como valor inicial y opción de desactivar. Un aviso por participante y partido agrupa los prodes con pronóstico faltante al enviar. Si completó todos, se omite el aviso. El MVP usa Web Push como único canal. La entrega, la compatibilidad y el costo de operación se prueban en C-02. |
+| Alcance anterior | La revisión 5 delimita el MVP a una sola edición de la Liga Profesional. La multiliga y la selección flexible de jornadas o partidos de la revisión 2 quedan para una posible evolución. |
 
 ## 3. Resolver antes de comprometer la función afectada
 
 | ID | Prioridad / estado | Pregunta y motivo | Qué permitiría cerrarlo |
 |---|---|---|---|
 | MVP-01 | Alta · Resuelto (definición) | Usar la temporada vigente al comenzar el piloto: Apertura y Clausura con eliminatorias, cierre en la final del Clausura y Trofeo de Campeones excluido. No se fija de antemano 2026 ni 2027. | Política de edición confirmada explícitamente el 19/11/2026. Al iniciar el piloto, verificar año concreto, formato y fixture reales y cobertura de la fuente; no son verificaciones ya ejecutadas ni cobertura garantizada. |
-| MVP-02 | Alta · En investigación | ¿Qué fuente permite vivo de esa edición dentro de sus condiciones y cuotas? API-Football documenta Free 2022–2024 en 2026, no la temporada 2026 ([restricción oficial](https://www.api-football.com/news/post/how-to-get-all-data-from-a-league-with-api-football)); se corrige la incertidumbre anterior sobre acceso actual gratuito. | Acceso verificado a encuentros de la edición elegida, condiciones revisadas y prueba de consumo/cobertura. Verificar que entregue el marcador de 90 minutos separado de alargue/tanda para puntuar eliminatorias; no se presume ese campo. No se probó con token ni se eligió proveedor. |
-| MVP-03 | Alta · Pendiente | Aceptada una demora de hasta cinco minutos para intentar costo cero. ¿Qué fuente y mecanismo cumplen esa tolerancia real y cómo se informa un fallo? | Medir demora desde el evento hasta la pantalla, incluyendo fuente, consulta y entrega. Consultar cada cinco minutos no garantiza cinco minutos de demora total; falta probar y acordar el estado desactualizado. |
+| MVP-02 | Alta · Validado para ensayo | C-01 recomienda Bzzoiro Free por HTTP para C-02. Con acceso autenticado se cotejaron los 480 cruces de fase regular de la LPF 2026 y se comprobó el marcador reglamentario en 23 eliminatorias. | Cotejar la edición efectiva del piloto y su fixture, confirmar consumo con el ensayo desplegado y volver a comprobar las condiciones aplicables al uso previsto. La demora hasta pantalla se sigue en MVP-03. |
+| MVP-03 | Alta · Pendiente | C-01 comparó los tiempos de recepción de Bzzoiro con Promiedos. Queda medir el recorrido completo con el objetivo de hasta cinco minutos. | C-02 mide desde el evento, con una referencia temporal verificable, hasta que se ven el marcador y los puntos. Registrar los tramos, la precisión de la referencia y qué hacer cuando el dato queda desactualizado. |
 | MVP-04 | Alta · Resuelto (definición) | Alcance fijo de la edición: Apertura/Clausura con eliminatorias, partidos futuros desde la creación y participación desde el ingreso sin retroactivos; Trofeo de Campeones excluido. Cierre deportivo en la final del Clausura; si quedan partidos incluidos pendientes, estado «finalizando» hasta su resolución oficial y sin ganador definitivo. No entran encuentros de la siguiente edición; cancelados definitivamente no puntúan. | Usuario confirmó completar el fixture oficial y esperar la resolución de pendientes. Al primer partido se congelan reglas, temporada y criterio de fases, no una lista incompleta: nuevos cruces oficiales/reprogramaciones conservan el alcance, sin agregar/quitar partidos selectivamente por el creador. Fixture y comportamiento aún por validar. |
 | MVP-05 | Alta · Resuelto (definición) | El MVP siempre usa el marcador de 90 minutos más descuento, sin alargue ni tanda de penales. Exacto: 3 puntos; ganador/empate sin exacto: 1; sin acumular. | Usuario confirmó “Simplificar el MVP: siempre 90 minutos” el 19/11/2026. Reemplaza la elección configurable del creador en el MVP; esa regla queda como historial de la revisión 2 y su posible regreso es sólo propuesta posterior. Pruebas de implementación pendientes. |
-| MVP-06 | Alta · Pendiente | ¿Cómo se distribuyen web, API, PostgreSQL y actualización de marcadores? ¿Qué pasa si un servicio duerme o agota cuota? Define operación viable. | Ensayo de publicación y actualización, persistencia comprobada y consumo medido; proveedores elegidos con condiciones revisadas. |
+| MVP-06 | Alta · Pendiente | C-02 propone probar una pantalla mínima, FastAPI y PostgreSQL en local, y después contrastar el mismo recorrido en un entorno alojado de ensayo. | Comprobar publicación, persistencia tras reinicios, arranque en frío, tareas programadas y consumo con los planes candidatos. Elegir el alojamiento y la base a partir de esa evidencia. |
 | MVP-07 | Alta · Pendiente | ¿Cómo se validan sesiones Google/Supabase y permisos de participante, creador y administrador? Un login correcto no concede acceso a todos los torneos. | Diseño de sesión/identidad y permisos revisado; casos de acceso permitido/denegado definidos antes de implementar auth. |
-| MVP-08 | Alta · Pendiente | ¿Qué subconjunto conserva la revisión del MVP respecto de la revisión 2? Evita desarrollar multiliga/configuración flexible por arrastre. | Resumen actualizado confirmado por el usuario, con incluidos, diferidos y reglas conservadas. |
+| MVP-08 | Alta · Resuelto (definición) | El Discovery vigente delimita el MVP a una sola liga, con calendario público y prodes privados de alcance fijo. | Los incluidos y diferidos figuran en la [sección de alcance del Discovery](discovery.md#5-funcionalidades-necesarias-para-la-primera-versión). |
 
 ## 4. Diseñar y comprobar durante la construcción
 
@@ -61,9 +64,9 @@ Estos puntos orientan ensayos progresivos; cada función necesita su decisión a
 | MVP-11 | Alta · Resuelto (definición) | Ranking final con marcador válido de 90 minutos más descuento. Orden por puntos y exactos. Empate persistente comparte posición (1.º, 1.º, 2.º). | Validar tanto los cambios de API como las excepciones de RN-16, con recálculo y trazabilidad. |
 | MVP-12 | Media · Pendiente | ¿Qué ocurre al abrir una invitación sin sesión, con código inválido o siendo ya miembro? | Recorrido probado desde enlace hasta ingreso, con destino conservado tras Google y sin duplicar membresía. |
 | MVP-13 | Alta · Pendiente | ¿Cómo se representan estados, reprogramaciones y fallos de fuente/conexión sin presentar un dato viejo como actual? Calendario y prode deben coincidir. | Mismo partido/horario/resultado en ambas vistas; reglas de aplazamiento/suspensión y recuperación probadas; última actualización y reintento acordados. |
-| MVP-14 | Alta · Pendiente (producto definido, validación técnica abierta) | Confirmados Web Push sin correo, anticipación por usuario y desactivación. Un único aviso por participante/partido enumera sólo sus torneos sin pronóstico guardado, validando pendientes al enviar; ninguno si completó todo. Los 30 minutos previos quedan como valor inicial propuesto. | Definir rango/control de minutos sin adoptar uno por defecto implícito; validar permisos, desactivación, compatibilidad iPhone/PWA, reprogramaciones, programación/cuotas, reintentos, entrega y deduplicación mediante pruebas. No se garantiza puntualidad ni viabilidad gratuita antes del ensayo. |
+| MVP-14 | Alta · Pendiente (producto definido, validación técnica abierta) | RN-22 y RN-23 definen Web Push, 30 minutos iniciales configurables, desactivación y un aviso por participante y partido que agrupe los prodes pendientes al enviar. | C-02 verifica recepción con la página cerrada, permisos e instalación de la PWA en iPhone. C-13 define el rango de anticipación y comprueba reprogramación, reintentos y deduplicación. |
 | MVP-15 | Alta · Resuelto (definición) | API habitual. Personal calificado con permiso específico puede cargar o corregir un marcador final excepcionalmente y con evidencia. | Diseñar en C-14 autorización, auditoría, precedencia y retiro explícito. C-01 validó la factibilidad de Bzzoiro Free para el ensayo C-02. |
-| MVP-16 | Alta · Pendiente | ¿Podemos actualizar, detectar errores, volver a una versión anterior y recuperar los datos? | Ensayo documentado de publicación y restauración en destino separado antes del piloto, con límites de recuperación conocidos. |
+| MVP-16 | Alta · Pendiente | ¿Podemos actualizar, detectar errores, volver a una versión anterior y recuperar los datos? | C-02 ensaya la restauración de datos de prueba en un destino separado y la reversión de una versión. C-16 vuelve a comprobar el procedimiento antes del piloto. |
 
 ## 5. Mejoras pequeñas que conviene evaluar
 
@@ -77,6 +80,7 @@ Son recomendaciones para probar; no agregan requisitos automáticamente. Algunas
 | IDEA-04 | Mostrar última actualización del marcador, demora detectada y reintento. | Ayuda a reconocer una interrupción del seguimiento. | Definir cuándo se considera desactualizado; véase MVP-03/13. | Propuesta |
 | IDEA-05 | Compartir invitación fácilmente y retomar el torneo después del login. | Reduce pasos para que entren amigos. | Probar enlaces y navegación reales en celular. | Propuesta |
 | IDEA-06 | Calendario, fixture y marcadores públicos sin login; prodes privados con login Google. | Permite consultar fútbol libremente y reserva el juego del grupo a sus participantes. | Definición confirmada por el usuario; implementar/probar membresía y permisos sobre contenido privado, y administración sólo autorizada. Estar logueado no habilita todos los torneos. | Adoptada (definición) |
+| IDEA-07 | Mostrar el escudo junto al nombre del club. | Facilita identificar los equipos en el fixture. | Bzzoiro documenta un [endpoint de imágenes](https://sports.bzzoiro.com/docs/images/) por ID de equipo y contempla el [uso identificativo](https://sports.bzzoiro.com/docs/api-license/#third-party-media-assets). Confirmar disponibilidad y derechos de uso antes de publicar. Mostrar nombre o iniciales si falta la imagen o su autorización. | Propuesta |
 
 Mi recomendación de trabajo: priorizar estas ayudas de uso y confianza antes de agregar otro módulo. Una propuesta se incorpora sólo después de acordar qué problema resuelve y cómo la probaremos.
 
@@ -86,7 +90,7 @@ Mi recomendación de trabajo: priorizar estas ayudas de uso y confianza antes de
 |---|---|---|---|
 | FUT-01 | Minijuegos inspirados en Potrero. | Requieren definir mecánica, contenido y objetivo propio; probar primero que el prode se usa. | Diferido |
 | FUT-02 | Noticias de fútbol. | Agregan fuentes, selección y mantenimiento editorial. | Diferido |
-| FUT-03 | Más ligas y torneos multiliga. | Requieren calendarios, coberturas y cierres compatibles. Simplificación inicial por confirmar en MVP-08. | Propuesta para después |
+| FUT-03 | Más ligas y torneos multiliga. | Requieren calendarios, coberturas y cierres compatibles. El MVP de una liga está definido en MVP-08. | Propuesta para después |
 | FUT-04 | Estadísticas detalladas, alineaciones y eventos del partido. | Amplían datos y pantallas; primero validar marcador/estado y disponibilidad. | Propuesta para después |
 | FUT-05 | Aplicaciones Android/iPhone. | La visión móvil se conserva; distribución y operación se revisan después del piloto web. | Diferido |
 | FUT-06 | Empresas, suscripciones y cobros. | Visión comercial conservada; planes, aislamiento, permisos y precios necesitan Discovery propio. | Diferido |
@@ -107,9 +111,9 @@ Cada ensayo termina con evidencia y una decisión: conservar, ajustar, investiga
 
 ## 8. Próximos tres temas sugeridos
 
-1. Presentar el resumen final revisado del Discovery para confirmación explícita del usuario; no cerrarlo automáticamente.
-2. Tras ese checkpoint, adaptar el roadmap directamente desde Discovery según lo solicitado, sin exigir una Knowledge Base de diez archivos. No se crea el roadmap en esta actualización.
-3. Mantener como validaciones operativas MVP-02/03 (fuente/cobertura/demora), MVP-09 (fallos de guardado), MVP-14 (Web Push) y permisos/reintentos de MVP-15; no prometer costo cero ya verificado.
+1. Completar la propuesta y el diseño de C-02 con Bzzoiro Free y un circuito mínimo que se pueda reproducir en local y en el entorno de ensayo.
+2. Ejecutar y documentar las pruebas de demora hasta pantalla, operación gratuita, Web Push y recuperación (MVP-02/03/06/14/16).
+3. Usar los resultados de C-02 para decidir la base técnica de C-03. C-06 puede avanzar en paralelo según el [roadmap](../CHANGES.md).
 
 ## 9. Registro por sesión
 
@@ -244,6 +248,11 @@ Cada ensayo termina con evidencia y una decisión: conservar, ajustar, investiga
 
 - Se aclararon RN-07 y RN-11 con ejemplos.
 - RN-16 y RN-24 habilitan la intervención excepcional de personal calificado con permiso específico y evidencia. RN-08 y RN-15 se alinearon con el recálculo automático y la trazabilidad.
+
+#### 03/12/2026 — Actualización tras el cierre de C-01
+
+- El [informe de C-01](../openspec/changes/archive/2026-11-29-fuente-gratuita-argentina/informe.md) habilita Bzzoiro Free para el ensayo y deja abierta la validación de extremo a extremo.
+- Se actualizó MVP-08 según el alcance vigente y se vinculó la validación operativa pendiente con C-02. Los escudos quedaron registrados como propuesta visual en IDEA-07.
 
 ### Plantilla para copiar en la próxima sesión
 
