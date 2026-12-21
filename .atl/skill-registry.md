@@ -127,7 +127,9 @@ Copiar al brief los bloques que correspondan a la tarea.
 
 | File | Path | Notes |
 |---|---|---|
-| Discovery | `discovery/discovery.md` | Fuente canónica de las decisiones del MVP. |
-| Roadmap | `CHANGES.md` | Trabajo, dependencias y verificaciones. |
-
-El proyecto todavía no tiene un archivo de instrucciones de agentes en la raíz.
+| Instrucciones de agentes | `AGENTS.md` | Índice raíz con reglas del proyecto y flujo de trabajo. |
+| Discovery | `discovery/discovery.md` | Referenciado por `AGENTS.md`; fuente canónica de las decisiones del MVP. |
+| Roadmap | `CHANGES.md` | Referenciado por `AGENTS.md`; trabajo, dependencias y verificaciones. |
+| Registro de skills | `.atl/skill-registry.md` | Referenciado por `AGENTS.md`; catálogo de skills locales y reglas compactas. |
+| Modelo de datos | `discovery/modelo-de-datos.md` | Referenciado por `CHANGES.md`; propuesta lógica para PostgreSQL. |
+| Pendientes del MVP | `discovery/pendientes-mvp.md` | Referenciado por `CHANGES.md`; decisiones e historial de validaciones. |
