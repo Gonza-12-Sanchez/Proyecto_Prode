@@ -5,12 +5,12 @@ from urllib.parse import urlparse
 import pdfplumber
 from pypdf import PdfReader
 from PIL import Image, ImageDraw
-ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'discovery/discovery.md'
-PDF=ROOT/'output/pdf/PRODE-discovery-aprobado.pdf'
+PDF_DIR = Path(__file__).resolve().parent
+SOURCE = PDF_DIR.parent / 'discovery.md'
+PDF = PDF_DIR / 'PRODE-discovery-aprobado.pdf'
 md=SOURCE.read_text(encoding='utf-8-sig')
 revision=re.search(r'\*\*Revisi[oó]n:\*\*\s*(\d+)',md).group(1)
-OUT=ROOT/f'output/pdf/previews/revision-{revision}'
+OUT = PDF_DIR / 'previews' / f'revision-{revision}'
 OUT.mkdir(parents=True,exist_ok=True)
 def norm(s):
     return ' '.join(re.findall(r'\w+',unicodedata.normalize('NFC',s).lower()))
@@ -29,7 +29,7 @@ ids=sorted(set(re.findall(r'\bRN-?\d+\b',md)))
 for rule in ids:
     if rule not in joined: issues.append('Missing rule ID: '+rule)
 # Compare every rendered source paragraph/cell, independently of page wrapping.
-spec=importlib.util.spec_from_file_location('generator',ROOT/'tools/generate_discovery_pdf.py')
+spec=importlib.util.spec_from_file_location('generator', PDF_DIR / 'generate_discovery_pdf.py')
 g=importlib.util.module_from_spec(spec); spec.loader.exec_module(g); g.register_fonts()
 flows=g.parse_markdown(md,g.make_styles(),(210-42)*g.mm)
 expected=[]

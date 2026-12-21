@@ -5,8 +5,6 @@ __pycache__/
 /.active-orchestrator-state.json.bak
 /.active-orchestrator-state.json.pre-discovery.bak
 
-# Keep only the QA report for the approved Discovery revision.
-/output/pdf/previews/*
-!/output/pdf/previews/revision-5/
-/output/pdf/previews/revision-5/*
-!/output/pdf/previews/revision-5/qa-report.json
+# Version QA reports without tracking generated previews.
+/discovery/pdf/previews/revision-*/*
+!/discovery/pdf/previews/revision-*/qa-report.json

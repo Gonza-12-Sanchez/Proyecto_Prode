@@ -23,7 +23,7 @@ from reportlab.platypus import (
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 
-ROOT = Path(__file__).resolve().parents[1]
+PDF_DIR = Path(__file__).resolve().parent
 NAVY = colors.HexColor("#162B40")
 INK = colors.HexColor("#263646")
 MUTED = colors.HexColor("#617181")
@@ -245,8 +245,8 @@ def parse_markdown(text, styles, width):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", type=Path, default=ROOT / "discovery/discovery.md")
-    parser.add_argument("--output", type=Path, default=ROOT / "output/pdf/PRODE-discovery-aprobado.pdf")
+    parser.add_argument("--source", type=Path, default=PDF_DIR.parent / "discovery.md")
+    parser.add_argument("--output", type=Path, default=PDF_DIR / "PRODE-discovery-aprobado.pdf")
     args = parser.parse_args()
     register_fonts()
     styles = make_styles()
