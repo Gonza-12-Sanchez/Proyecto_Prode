@@ -1,7 +1,7 @@
 import asyncio
 import json
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime
 from os import environ
@@ -11,6 +11,7 @@ from typing import Annotated, Literal
 import httpx
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from psycopg.rows import dict_row
 from pydantic import computed_field
@@ -37,7 +38,11 @@ class Partido(Marcador):
 
 
 def create_app(
-    database_url: str, write_token: str, *, bzzoiro: tuple[str, int] | None = None
+    database_url: str,
+    write_token: str,
+    *,
+    bzzoiro: tuple[str, int] | None = None,
+    cors_origins: Sequence[str] = (),
 ) -> FastAPI:
     if not write_token:
         raise ValueError("Falta el token de escritura del ensayo.")
@@ -121,6 +126,14 @@ def create_app(
                 await tarea
 
     app = FastAPI(title="PRODE · Ensayo C-02", lifespan=lifespan)
+    if cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(cors_origins),
+            allow_credentials=False,
+            allow_methods=["GET"],
+            allow_headers=[],
+        )
     bearer = HTTPBearer(auto_error=False)
 
     def authorize_write(
@@ -168,4 +181,14 @@ def app_from_env() -> FastAPI:
     token = environ.get("C02_BZZOIRO_TOKEN")
     evento = environ.get("C02_BZZOIRO_EVENTO")
     bzzoiro = (token or "", int(evento or "0")) if token or evento else None
-    return create_app(environ["C02_DATABASE_URL"], environ["C02_WRITE_TOKEN"], bzzoiro=bzzoiro)
+    cors_origins = [
+        origen.strip()
+        for origen in environ.get("C02_CORS_ORIGINS", "").split(",")
+        if origen.strip()
+    ]
+    return create_app(
+        environ["C02_DATABASE_URL"],
+        environ["C02_WRITE_TOKEN"],
+        bzzoiro=bzzoiro,
+        cors_origins=cors_origins,
+    )

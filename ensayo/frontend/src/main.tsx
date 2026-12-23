@@ -16,6 +16,7 @@ type Partido = {
 type Lectura = { partido: Partido; recibidoEn: number; demora: number | null };
 
 const REFRESCO_MS = 5_000;
+const API_BASE = (import.meta.env.VITE_C02_API_URL ?? '').trim().replace(/\/+$/, '');
 const hora = new Intl.DateTimeFormat('es-AR', {
   timeZone: 'America/Argentina/Buenos_Aires',
   timeStyle: 'medium',
@@ -37,7 +38,7 @@ function App() {
     const timeout = window.setTimeout(() => controller.abort(), 4_000);
 
     try {
-      const response = await fetch('/api/ensayo/partido', {
+      const response = await fetch(`${API_BASE}/api/ensayo/partido`, {
         signal: controller.signal,
         cache: 'no-store',
       });
