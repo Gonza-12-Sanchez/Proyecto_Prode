@@ -14,6 +14,7 @@ Consultá el [Discovery](discovery/discovery.md) para el alcance y las reglas de
 - **Pruebas.** Simulá la API deportiva en las pruebas automatizadas. Usá PostgreSQL de prueba para verificar restricciones, transacciones y migraciones. Comprobá cobertura y demora con el proveedor real por separado.
 - **Cierre de pronósticos.** Usá la hora del servidor y el horario vigente del partido. Al guardar una jornada, persistí los pronósticos válidos que sigan abiertos e identificá los que se rechazaron por cierre.
 - **Secretos.** Configurá las credenciales fuera del código. Mantené las claves privadas de la API deportiva, PostgreSQL y Supabase en el entorno del servidor, fuera de `VITE_*` y de los logs.
+- **Git remoto (obligatorio).** Nunca ejecutes `git push` sin consentimiento explícito del usuario para ese push puntual. Está prohibido pushear por criterio propio, aunque el trabajo esté aprobado, aunque los tests pasen o aunque el usuario te haya pedido commitear. Podés sugerir ideas de mensajes de commit, pero nada más: la autorización para publicar en el remoto la da únicamente el usuario, cada vez.
 
 ## Cómo trabajar un cambio
 
