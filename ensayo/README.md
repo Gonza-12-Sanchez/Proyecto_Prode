@@ -24,6 +24,16 @@ Configurá `C02_DATABASE_URL` con la URL de una base vacía dedicada al ensayo y
 - `GET /api/ensayo/partido` devuelve el partido y el último marcador guardado.
 - `PUT /api/ensayo/partido` actualiza el estado y los goles. Recibe `Authorization: Bearer <token>` y un cuerpo como `{"estado":"en_juego","goles_local":1,"goles_visitante":0}`.
 
+## Web Push del ensayo
+
+El backend de avisos es opcional: si faltan `C02_PUSH_TOKEN`, `C02_VAPID_PRIVATE_KEY` o `C02_VAPID_SUBJECT`, la API sigue funcionando y los endpoints de push responden 503. Las tablas `c02_push_suscripcion` y `c02_push_envio` se crean al iniciar la aplicación. Las respuestas y los logs no incluyen el endpoint completo, `p256dh`, `auth` ni credenciales; a lo sumo el host.
+
+- `POST /api/ensayo/push/suscripcion` registra o actualiza una suscripción (`usuario`, `suscripcion.endpoint`, `suscripcion.keys.p256dh`, `suscripcion.keys.auth`, `user_agent` opcional). Solo acepta endpoints `https://` de servicios de push conocidos y, si la suscripción estaba dada de baja, la reactiva.
+- `POST /api/ensayo/push/baja` marca la baja por `endpoint` y responde `{"dada_de_baja": true|false}`; repetir la baja no cambia el estado.
+- `POST /api/ensayo/push/probar` envía un aviso de prueba a las suscripciones activas de `usuario` con VAPID, `ttl=600` y `timeout=10`, y registra cada intento. Un 404 o 410 del servicio da de baja la suscripción; otros errores quedan registrados sin darla de baja.
+
+Los tres endpoints requieren `Authorization: Bearer <C02_PUSH_TOKEN>`.
+
 ## Sondeo de Bzzoiro
 
 Para seguir un partido de la LPF, configurá `C02_BZZOIRO_TOKEN` como secreto del proceso de FastAPI y `C02_BZZOIRO_EVENTO` con el ID del partido en Bzzoiro. Arrancá la API con un solo proceso y durante la ventana que querés medir. El monitor usa el mismo GET. Mientras espera la primera respuesta válida, el GET responde 503 y en este modo el PUT manual queda deshabilitado. Los registros de Bzzoiro se guardan separados del partido sintético.
