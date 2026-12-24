@@ -430,6 +430,7 @@ def test_probar_envia_payload_registra_envio_y_no_filtra_secretos(
     assert llamada["vapid_claims"] == {"sub": VAPID_SUBJECT}
     assert llamada["ttl"] == 600
     assert llamada["timeout"] == 10
+    assert llamada["headers"] == {"Urgency": "high"}
     assert isinstance(llamada["data"], str)
     payload = json.loads(llamada["data"])
     assert set(payload) == {"titulo", "cuerpo", "enviado_en", "clave", "tipo"}
@@ -500,7 +501,10 @@ def test_probar_dos_dispositivos_envia_y_registra_cada_uno_con_claims_frescos(
     ]
     assert all(payload["clave"] == body["clave"] for payload in datos)
     assert all(payload["tipo"] == "prueba" for payload in datos)
-    assert all(llamada == {"ttl": 600, "timeout": 10} for llamada in llamadas)
+    assert all(
+        llamada == {"ttl": 600, "timeout": 10, "headers": {"Urgency": "high"}}
+        for llamada in llamadas
+    )
     assert body["enviado_en"] in {payload["enviado_en"] for payload in datos}
 
     envios = filas(push_db, "c02_push_envio")

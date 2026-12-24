@@ -29,6 +29,7 @@ type OpcionesStub = {
   sinNotification?: boolean;
   ios?: boolean;
   standalone?: boolean;
+  errorSubscribe?: { nombre: string; mensaje: string };
 };
 
 async function instalarStubs(page: Page, opciones: OpcionesStub = {}) {
@@ -88,6 +89,9 @@ async function instalarStubs(page: Page, opciones: OpcionesStub = {}) {
         async subscribe(options: PushSubscriptionOptionsInit) {
           win.__push.llamadas.push('subscribe');
           win.__push.orden.push('subscribe');
+          if (opts.errorSubscribe) {
+            throw new DOMException(opts.errorSubscribe.mensaje, opts.errorSubscribe.nombre);
+          }
           const clave = options.applicationServerKey as Uint8Array | undefined;
           win.__push.opcionesSuscripcion = {
             userVisibleOnly: options.userVisibleOnly,
@@ -584,6 +588,49 @@ test('informa error legible cuando falla la red al registrar la suscripción', a
   await page.getByRole('button', { name: 'Activar avisos' }).click();
   await expect(page.getByRole('alert', { name: 'Resultado de avisos' })).toContainText('No se pudo conectar con el servidor de avisos');
   await expect(page.getByLabel('Suscripción de avisos')).toContainText('fcm.googleapis.com');
+});
+
+test('muestra un mensaje específico si el navegador no conecta con el servicio de push', async ({ page }) => {
+  await instalarStubs(page, {
+    errorSubscribe: { nombre: 'AbortError', mensaje: 'Registration failed - push service error' },
+  });
+  const pedidosPush: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/ensayo/push/')) pedidosPush.push(request.url());
+  });
+  await page.goto('/');
+  const tokenSecreto = 'token-push-sin-servicio-secreto';
+  await page.getByLabel(/Token de avisos/).fill(tokenSecreto);
+  await page.getByRole('button', { name: 'Activar avisos' }).click();
+  const alerta = page.getByRole('alert', { name: 'Resultado de avisos' });
+  await expect(alerta).toContainText('servicio de push');
+  await expect(alerta).toContainText('brave://settings/privacy');
+  await expect(alerta).toContainText('Use Google services for push messaging');
+  await expect(page.getByLabel('Suscripción de avisos')).toHaveText('Sin suscripción');
+  const llamadas = await page.evaluate(() => (window as any).__push.llamadas);
+  expect(llamadas).toContain('subscribe');
+  expect(pedidosPush).toEqual([]);
+  const contenido = await page.locator('body').innerText();
+  expect(contenido).not.toContain(tokenSecreto);
+  expect(contenido).not.toContain('token-secreto-123');
+  expect(contenido).not.toContain('fcm.googleapis.com');
+});
+
+test('mantiene el mensaje genérico ante otros errores al suscribir', async ({ page }) => {
+  await instalarStubs(page, {
+    errorSubscribe: { nombre: 'NotAllowedError', mensaje: 'Permission denied' },
+  });
+  const pedidosPush: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/ensayo/push/')) pedidosPush.push(request.url());
+  });
+  await page.goto('/');
+  await page.getByLabel(/Token de avisos/).fill('token-push-error-generico');
+  await page.getByRole('button', { name: 'Activar avisos' }).click();
+  const alerta = page.getByRole('alert', { name: 'Resultado de avisos' });
+  await expect(alerta).toContainText('No se pudo completar la suscripción a los avisos');
+  await expect(alerta).not.toContainText('brave://settings/privacy');
+  expect(pedidosPush).toEqual([]);
 });
 
 test('da de baja la suscripción activa en el navegador y en el servidor', async ({ page }) => {

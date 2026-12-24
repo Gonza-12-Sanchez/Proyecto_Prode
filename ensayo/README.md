@@ -30,7 +30,7 @@ El backend de avisos es opcional: si faltan `C02_PUSH_TOKEN`, `C02_VAPID_PRIVATE
 
 - `POST /api/ensayo/push/suscripcion` registra o actualiza una suscripción (`usuario`, `suscripcion.endpoint`, `suscripcion.keys.p256dh`, `suscripcion.keys.auth`, `user_agent` opcional). Solo acepta endpoints `https://` de servicios de push conocidos y, si la suscripción estaba dada de baja, la reactiva.
 - `POST /api/ensayo/push/baja` marca la baja por `endpoint` y responde `{"dada_de_baja": true|false}`; repetir la baja no cambia el estado.
-- `POST /api/ensayo/push/probar` envía un aviso de prueba a las suscripciones activas de `usuario` con VAPID, `ttl=600` y `timeout=10`, y registra cada intento. Un 404 o 410 del servicio da de baja la suscripción; otros errores quedan registrados sin darla de baja.
+- `POST /api/ensayo/push/probar` envía un aviso de prueba a las suscripciones activas de `usuario` con VAPID, `ttl=600`, `timeout=10` y `Urgency: high` (prioridad alta para Android en Doze), y registra cada intento. Un 404 o 410 del servicio da de baja la suscripción; otros errores quedan registrados sin darla de baja.
 
 Los tres endpoints requieren `Authorization: Bearer <C02_PUSH_TOKEN>`.
 

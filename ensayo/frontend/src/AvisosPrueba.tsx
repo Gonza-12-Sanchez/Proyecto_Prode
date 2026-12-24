@@ -15,6 +15,7 @@ import {
   leerTokenLocal,
   mensajeDeSoporte,
   mensajeErrorServidor,
+  mensajeErrorSuscripcion,
   type SoportePush,
 } from './push';
 
@@ -141,10 +142,10 @@ export function AvisosPrueba() {
         tipo: 'info',
         texto: `Avisos activados para “${usuarioLimpio}”. La suscripción quedó registrada en el servidor.`,
       });
-    } catch {
+    } catch (error) {
       setMensaje({
         tipo: 'error',
-        texto: 'No se pudo completar la suscripción a los avisos. Revisá los permisos del navegador e intentá de nuevo.',
+        texto: mensajeErrorSuscripcion(error),
       });
     } finally {
       setOcupado(false);

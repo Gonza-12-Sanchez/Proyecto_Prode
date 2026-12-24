@@ -509,6 +509,7 @@ def create_app(
                     vapid_claims={"sub": vapid_subject_val},
                     ttl=600,
                     timeout=10,
+                    headers={"Urgency": "high"},
                 )
                 status_code = _status_code_exito(respuesta)
                 estado = "enviado"

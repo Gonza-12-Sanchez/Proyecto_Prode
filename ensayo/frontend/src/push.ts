@@ -6,6 +6,22 @@ export const MENSAJE_PERMISO_NO_CONCEDIDO = 'No se concedió el permiso de aviso
 export const MENSAJE_USUARIO_FALTANTE = 'Ingresá un usuario para los avisos.';
 export const MENSAJE_TOKEN_FALTANTE = 'Ingresá el token de avisos (C02_PUSH_TOKEN).';
 export const MENSAJE_VAPID_INVALIDA = 'La clave pública VAPID no es válida. Revisá VITE_C02_VAPID_PUBLIC_KEY.';
+export const MENSAJE_SUSCRIPCION_GENERICO = 'No se pudo completar la suscripción a los avisos. Revisá los permisos del navegador e intentá de nuevo.';
+export const MENSAJE_SERVICIO_PUSH = 'El navegador no pudo conectar con el servicio de push. En Brave, activá "Use Google services for push messaging" en brave://settings/privacy y reiniciá el navegador. En otros navegadores, verificá la conexión al servicio de push.';
+
+export function esErrorServicioPush(error: unknown): boolean {
+  if (error === null || typeof error !== 'object') return false;
+  const { name, message } = error as { name?: unknown; message?: unknown };
+  const texto = typeof message === 'string' ? message.toLowerCase() : '';
+  return (
+    name === 'AbortError' &&
+    (texto.includes('push service') || texto.includes('incognito'))
+  );
+}
+
+export function mensajeErrorSuscripcion(error: unknown): string {
+  return esErrorServicioPush(error) ? MENSAJE_SERVICIO_PUSH : MENSAJE_SUSCRIPCION_GENERICO;
+}
 
 export type SoportePush =
   | { estado: 'ok' }
