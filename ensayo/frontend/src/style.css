@@ -192,6 +192,98 @@ dd { margin: 3px 0 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
   line-height: 1.45;
 }
 
+.avisos {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.avisos-detalle {
+  margin-top: 6px;
+  color: var(--subtle);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.avisos-soporte { margin: 14px 0 0; }
+
+.avisos-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.avisos-campo { min-width: 0; }
+.avisos-campo label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--subtle);
+  font-size: .875rem;
+}
+
+.avisos-campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #101a19;
+  color: #edf5ef;
+  font: inherit;
+}
+
+.avisos-campo input:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.avisos-campo input:disabled { opacity: .6; }
+
+.avisos-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.avisos-acciones .boton-secundario {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--mint);
+}
+
+.avisos-acciones .boton-secundario:hover:enabled { background: #1b2e2b; }
+.avisos-acciones button:disabled { cursor: not-allowed; }
+
+.avisos-estado { margin-top: 16px; }
+.avisos-estado > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.avisos-estado dd {
+  margin: 0;
+  color: var(--mint);
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.avisos-mensaje {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-left: 3px solid var(--mint);
+  background: #142a24;
+  color: var(--mint);
+  line-height: 1.45;
+}
+
+.avisos-mensaje-error {
+  border-left-color: var(--warning);
+  background: #2b261d;
+  color: #f9d7a2;
+}
+
 @media (max-width: 730px) {
   .marco { width: calc(100% - 32px); }
   .grilla { grid-template-columns: minmax(0, 1fr); }
@@ -201,5 +293,5 @@ dd { margin: 3px 0 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 400px) {
   .marco { width: calc(100% - 24px); }
-  .partido-cabecera, .conexion, .partido-pie > div { padding-inline: 15px; }
+  .partido-cabecera, .conexion, .avisos, .partido-pie > div { padding-inline: 15px; }
 }

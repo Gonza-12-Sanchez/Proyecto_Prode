@@ -1,5 +1,7 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AvisosPrueba } from './AvisosPrueba';
+import { registrarServiceWorker } from './push';
 import './style.css';
 
 type Partido = {
@@ -169,9 +171,12 @@ function App() {
             <p className="refresco">Actualización automática cada 5 s</p>
           </section>
         </div>
+
+        <AvisosPrueba />
       </main>
     </>
   );
 }
 
+void registrarServiceWorker();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
