@@ -32,12 +32,17 @@ _BEARER_RE = re.compile(r"\bBearer\s+\S+", re.IGNORECASE)
 PUSH_HOSTS = frozenset({"fcm.googleapis.com", "updates.push.services.mozilla.com"})
 PUSH_HOST_SUFFIXES = ("push.apple.com", "notify.windows.com")
 ENDPOINT_PUSH_INVALIDO = "Endpoint de push inválido."
+_HOST_LABEL_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
 def validar_endpoint_push(endpoint: str) -> str:
     if not isinstance(endpoint, str) or not endpoint or len(endpoint) > 4096:
         raise ValueError(ENDPOINT_PUSH_INVALIDO)
-    if endpoint != endpoint.strip() or any(ord(c) <= 0x20 or ord(c) == 0x7F for c in endpoint):
+    if (
+        endpoint != endpoint.strip()
+        or "\\" in endpoint
+        or any(ord(c) <= 0x20 or ord(c) == 0x7F for c in endpoint)
+    ):
         raise ValueError(ENDPOINT_PUSH_INVALIDO)
     try:
         url = urlsplit(endpoint)
@@ -52,6 +57,10 @@ def validar_endpoint_push(endpoint: str) -> str:
     if puerto not in (None, 443):
         raise ValueError(ENDPOINT_PUSH_INVALIDO)
     if host.endswith(".") or host.startswith(".") or ".." in host:
+        raise ValueError(ENDPOINT_PUSH_INVALIDO)
+    if len(host) > 253 or any(
+        not _HOST_LABEL_RE.fullmatch(etiqueta) for etiqueta in host.split(".")
+    ):
         raise ValueError(ENDPOINT_PUSH_INVALIDO)
     try:
         ipaddress.ip_address(host)

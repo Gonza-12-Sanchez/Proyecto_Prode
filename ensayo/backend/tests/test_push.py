@@ -191,6 +191,11 @@ def test_valida_endpoint_push_conocido(endpoint):
     "",
     " https://fcm.googleapis.com/x",
     "https://fcm.googleapis.com./x",
+    "https://evil.example\\.push.apple.com/x",
+    "https://fcm.googleapis.com/\\x",
+    "https://web.push.apple.com\\evil.example/x",
+    "https://bad_host.push.apple.com/x",
+    "https://web.push.apple.com%2e.evil.example/x",
 ])
 def test_rechaza_endpoint_push_invalido(endpoint):
     from ensayo.backend.api import validar_endpoint_push
@@ -275,6 +280,7 @@ def test_alta_guarda_suscripcion_sin_exponer_endpoint_ni_claves(push_db, caplog)
     [
         ({"endpoint": "http://fcm.googleapis.com/x"}, 422),
         ({"endpoint": "https://fcm.googleapis.com.evil.example/x"}, 422),
+        ({"endpoint": "https://evil.example\\.push.apple.com/x"}, 422),
         ({"p256dh": ""}, 422),
         ({"auth": ""}, 422),
         ({"usuario": ""}, 422),
