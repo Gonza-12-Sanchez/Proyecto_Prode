@@ -17,7 +17,7 @@
 - [x] 3.1 Revisar el plan de uso de recursos externos según el roadmap. Levantar el entorno aislado aprobado y verificar publicación, conectividad, región, persistencia tras reinicio, cuotas y primer acceso tras inactividad.
 - [x] 3.2 Programar una tarea desde el entorno alojado y registrar ejecución con la computadora de desarrollo apagada. Medir la diferencia entre horario previsto y ejecución.
 - [ ] 3.3 Probar Web Push con permiso, página cerrada y una PWA instalada en iPhone. Registrar recepción, demora, desactivación y dispositivos que pudieron probarse.
-- [ ] 3.4 Probar reprogramación, reintento y avisos agrupados con dos prodes sintéticos. Verificar que se envíe un aviso por persona y partido y que se omita cuando ya estén guardados todos los pronósticos.
+- [ ] 3.4 Probar reprogramación, reintento y avisos agrupados con dos prodes sintéticos según el [Plan 3.4](design.md#plan-34--recordatorios-agrupados-reprogramación-y-reintento-25122026): semilla idempotente, aviso agrupado por persona y partido, omisión y reevaluación, sin suscripción y re-alta, TTL hasta el inicio, reserva y concurrencia, reintentos con esperas mínimas y `Retry-After`, baja en 404/410, reintento por dispositivo, reprogramación con revisión y tag estable del Service Worker, y auth con `C02_WRITE_TOKEN`; verificar cada criterio con `Verificación de 3.4` y registrar evidencia real.
 
 ## 4. Recuperación y dictamen
 
